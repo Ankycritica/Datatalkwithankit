@@ -5,9 +5,9 @@ from content import STUDY_TITLE, STUDY_DESC, STUDY_BODY, PIPELINE_TITLE, PIPELIN
 CONTENT_DATE = "2026-11-17"
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "datatalkwithankit"))  # site folder Vercel deploys
 SITE = "https://www.datatalkwithankit.com"
-FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+FONTS = "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=JetBrains+Mono:wght@400..600&display=swap"
 
-FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B6CFF"/><stop offset="1" stop-color="#2ED3EA"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0C0B14"/><text x="32" y="45" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="700" fill="url(#g)" text-anchor="middle">A</text></svg>"""
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9483FF"/><stop offset="1" stop-color="#3FD8EE"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#070B16"/><text x="32" y="45" font-family="Arial,Helvetica,sans-serif" font-size="38" font-weight="700" fill="url(#g)" text-anchor="middle">A</text></svg>"""
 
 def head(title, desc, path, og_image="/og-image.png", og_type="website", extra="", robots="index, follow, max-image-preview:large, max-snippet:-1"):
     url = SITE + path
@@ -21,7 +21,7 @@ def head(title, desc, path, og_image="/og-image.png", og_type="website", extra="
 <meta name="author" content="Ankit Dongare">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0C0B14">
+<meta name="theme-color" content="#070B16">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="DatatalkwithAnkit" href="/rss.xml">
@@ -74,6 +74,7 @@ FOOTER = """<footer class="site-foot">
       <a href="/rss.xml">RSS feed</a><a href="https://github.com/Ankycritica">GitHub</a>
     </nav>
   </div>
+  <p class="foot-mark" aria-hidden="true">DatatalkwithAnkit</p>
 </footer>
 <script src="/site.js" defer></script>
 </body>
@@ -356,7 +357,7 @@ home += """<main>
         <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
         <label class="field"><span>Message</span><textarea name="message" rows="4"></textarea></label>
         <button class="btn solid" type="submit">Send message</button>
-        <p class="note">Opens your email app. I usually reply within two days. Or email <a class="link" href="mailto:dongare.ankit29@gmail.com">dongare.ankit29@gmail.com</a>.</p>
+        <p class="note">Opens your email app with the message ready to send. I usually reply within two days.</p>
       </form>
     </div>
   </div>
@@ -451,7 +452,7 @@ uses += """<main class="wrap uses">
     <div class="uses-row"><dt>Building</dt><dd>Python, TypeScript, Next.js, FastAPI, SQL, Supabase</dd></div>
     <div class="uses-row"><dt>Automation</dt><dd>Python scripts, FFmpeg, Whisper, the YouTube Data API<small>If I do something twice, it becomes a script.</small></dd></div>
     <div class="uses-row"><dt>Editor</dt><dd>VS Code with a terminal always open beside it</dd></div>
-    <div class="uses-row"><dt>This site</dt><dd>Plain HTML, CSS, and a little JavaScript, hosted on Vercel and deployed from GitHub<small>Set in IBM Plex.</small></dd></div>
+    <div class="uses-row"><dt>This site</dt><dd>Plain HTML, CSS, and a little JavaScript, hosted on Vercel and deployed from GitHub<small>Set in Instrument Sans.</small></dd></div>
   </dl>
 </main>
 """
