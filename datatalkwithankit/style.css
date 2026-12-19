@@ -582,3 +582,50 @@ body.home{background:radial-gradient(900px 600px at 12% -10%,color-mix(in srgb,v
 }
 .prose .board-head h2{margin:0;font-size:1.45rem}
 .prose .board-head span{font-size:.84rem}
+
+/* ======================= motion ======================= */
+@media (prefers-reduced-motion:no-preference){
+  /* ambient glow that drifts slowly behind the profile */
+  body.home::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(30% 35% at 20% 20%,color-mix(in srgb,var(--violet) 16%,transparent),transparent 70%),radial-gradient(28% 30% at 80% 70%,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 70%);animation:drift 28s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-3%,5%,0) scale(1.02)}}
+
+  /* photo: a slow light ring */
+  .p-photo-wrap{position:relative;display:inline-block;margin-bottom:26px;border-radius:26px;padding:2px;background:conic-gradient(from var(--ring,0deg),var(--violet),var(--cyan),transparent 45%,var(--violet));animation:ring 9s linear infinite}
+  .p-photo-wrap .p-photo{margin:0;border:0;box-shadow:none;display:block;border-radius:24px}
+  @property --ring{syntax:"<angle>";inherits:false;initial-value:0deg}
+  @keyframes ring{to{--ring:360deg}}
+
+  /* page-load sequence: one orchestrated entrance */
+  .has-js .p-side > div:first-child > *,.has-js .p-foot{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards}
+  .has-js .p-side > div:first-child > :nth-child(2){animation-delay:.08s}
+  .has-js .p-side > div:first-child > :nth-child(3){animation-delay:.16s}
+  .has-js .p-side > div:first-child > :nth-child(4){animation-delay:.24s}
+  .has-js .p-side > div:first-child > :nth-child(5){animation-delay:.32s}
+  .has-js .p-foot{animation-delay:.42s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* scroll reveal */
+  .has-js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+  .has-js [data-reveal].is-in{opacity:1;transform:none}
+  .has-js .study-preview .preview-track i{transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+  .has-js .study-preview.is-in .preview-track i{transform:none}
+  .has-js .study-preview.is-in div:nth-of-type(2) .preview-track i{transition-delay:.4s}
+  .has-js .study-preview.is-in div:nth-of-type(3) .preview-track i{transition-delay:.55s}
+
+  /* tags pop in after their item */
+  .has-js .tl-item[data-reveal] .tags li{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+  .has-js .tl-item.is-in .tags li{opacity:1;transform:none}
+  .has-js .tl-item.is-in .tags li:nth-child(1){transition-delay:.25s}
+  .has-js .tl-item.is-in .tags li:nth-child(2){transition-delay:.32s}
+  .has-js .tl-item.is-in .tags li:nth-child(3){transition-delay:.39s}
+  .has-js .tl-item.is-in .tags li:nth-child(4){transition-delay:.46s}
+}
+
+/* cursor light on cards (follows the pointer; fine pointers only) */
+@media (hover:hover) and (pointer:fine){
+  .tl-item,.proj-card,.feature,.panel,.board{--mx:50%;--my:50%}
+  .tl-item,.proj-card{position:relative;isolation:isolate}
+  .tl-item::after,.proj-card::after,.feature::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--violet) 12%,transparent),transparent 60%)}
+  .feature{isolation:isolate}
+  .tl-item:hover::after,.proj-card:hover::after,.feature:hover::after{opacity:1}
+}

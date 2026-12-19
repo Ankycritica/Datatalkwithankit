@@ -279,4 +279,32 @@
     Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
     setActive('about');
   }
+
+  /* ---------- motion: scroll reveal + cursor light ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('.home .p-sec > h2, .home .about-text > p, .tl-item, .home .feature, .home .post-row, .proj-card, .home .proj, .home .panel, .study-preview');
+  if (!reduce && 'IntersectionObserver' in window && targets.length) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    var lastParent = null, n = 0;
+    Array.prototype.forEach.call(targets, function (el) {
+      if (el.parentNode !== lastParent) { lastParent = el.parentNode; n = 0; }
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--d', Math.min(n, 4) * 0.07 + 's');
+      n++;
+      seen.observe(el);
+    });
+  }
+  if (!reduce) {
+    document.addEventListener('pointermove', function (ev) {
+      var card = ev.target.closest && ev.target.closest('.tl-item, .proj-card, .feature');
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
 })();
