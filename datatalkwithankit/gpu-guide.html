@@ -40,7 +40,7 @@
   <div class="wrap head-inner">
     <a class="wordmark" href="/" aria-label="DatatalkwithAnkit, home">Datatalkwith<b>Ankit</b></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-    <nav class="nav" id="main-nav" aria-label="Main"><a href="/blog">Writing</a><a href="/gpu-guide" aria-current="page">GPU guide</a><a href="/papers">Studies</a><a href="/#projects">Projects</a><a href="/uses">Uses</a><a href="/#contact">Contact</a></nav>
+    <nav class="nav" id="main-nav" aria-label="Main"><a href="/#about">About</a><a href="/blog">Writing</a><a href="/gpu-guide" aria-current="page">GPU guide</a><a href="/papers">Studies</a><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav>
       <button class="theme" type="button" aria-label="Switch between light and dark theme">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
@@ -67,6 +67,94 @@
       </ol>
     </div>
 
+    <section class="guide-tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Live tools</h2>
+      <p>Today's lowest listed rental prices, and a quick check of how many GPUs a model needs.</p>
+    <aside class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">GPU price board</h2>
+        <span>Lowest on-demand $/GPU-hour &middot; Nov 9, 2026</span>
+      </div>
+      <div class="board-row nv"><span class="bn">NVIDIA H100<small>80 GB</small></span><span class="bb"><i style="width:30%"></i></span><span class="bp">$1.80</span></div>
+      <div class="board-row amd"><span class="bn">AMD MI300X<small>192 GB</small></span><span class="bb"><i style="width:33%"></i></span><span class="bp">$1.99</span></div>
+      <div class="board-row nv"><span class="bn">NVIDIA H200<small>141 GB</small></span><span class="bb"><i style="width:35%"></i></span><span class="bp">$2.09</span></div>
+      <div class="board-row amd"><span class="bn">AMD MI325X<small>256 GB</small></span><span class="bb"><i style="width:38%"></i></span><span class="bp">$2.25</span></div>
+      <div class="board-row nv"><span class="bn">NVIDIA B200<small>180 GB</small></span><span class="bb"><i style="width:69%"></i></span><span class="bp">$4.11</span></div>
+      <div class="board-row nv"><span class="bn">NVIDIA B300<small>288 GB</small></span><span class="bb"><i style="width:93%"></i></span><span class="bp">$5.57</span></div>
+      <div class="board-row amd"><span class="bn">AMD MI355X<small>288 GB</small></span><span class="bb"><i style="width:100%"></i></span><span class="bp">$5.99</span></div>
+    </aside>
+      <div class="guide-fit" id="fit-section">
+        <h3>Will your model fit?</h3>
+    <div class="fit" id="fit">
+      <div class="fit-controls">
+        <div>
+          <span class="ctl-label" id="lbl-size">Model size, in billions of parameters</span>
+          <div class="seg" id="fit-size" role="group" aria-labelledby="lbl-size">
+            <button type="button" data-v="8" aria-pressed="false">8B</button>
+            <button type="button" data-v="32" aria-pressed="false">32B</button>
+            <button type="button" data-v="70" aria-pressed="true">70B</button>
+            <button type="button" data-v="123" aria-pressed="false">123B</button>
+            <button type="button" data-v="405" aria-pressed="false">405B</button>
+          </div>
+        </div>
+        <div>
+          <span class="ctl-label" id="lbl-prec">Weight precision</span>
+          <div class="seg" id="fit-prec" role="group" aria-labelledby="lbl-prec">
+            <button type="button" data-v="fp16" aria-pressed="true">FP16</button>
+            <button type="button" data-v="fp8" aria-pressed="false">FP8</button>
+            <button type="button" data-v="int4" aria-pressed="false">INT4</button>
+          </div>
+        </div>
+      </div>
+      <div class="fit-summary">
+        <p class="fit-need" id="fit-need" aria-live="polite"></p>
+        <p class="fit-best" id="fit-best" aria-live="polite"></p>
+      </div>
+      <div id="fit-results">
+      <div class="fit-row nv" data-name="NVIDIA H100" data-mem="80" data-rate="1.8">
+        <div class="fit-name">NVIDIA H100<small>80 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      <div class="fit-row nv" data-name="NVIDIA H200" data-mem="141" data-rate="2.09">
+        <div class="fit-name">NVIDIA H200<small>141 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      <div class="fit-row nv" data-name="NVIDIA B200" data-mem="180" data-rate="4.11">
+        <div class="fit-name">NVIDIA B200<small>180 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      <div class="fit-row nv" data-name="NVIDIA B300" data-mem="288" data-rate="5.57">
+        <div class="fit-name">NVIDIA B300<small>288 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      <div class="fit-row amd" data-name="AMD MI300X" data-mem="192" data-rate="1.99">
+        <div class="fit-name">AMD MI300X<small>192 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      <div class="fit-row amd" data-name="AMD MI325X" data-mem="256" data-rate="2.25">
+        <div class="fit-name">AMD MI325X<small>256 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      <div class="fit-row amd" data-name="AMD MI355X" data-mem="288" data-rate="5.99">
+        <div class="fit-name">AMD MI355X<small>288 GB per GPU</small></div>
+        <div class="fit-blocks"></div>
+        <div class="fit-out"></div>
+      </div>
+      </div>
+      <button class="btn fit-toggle" id="fit-toggle" type="button" aria-expanded="false" aria-controls="fit-results" hidden>Show all 7 GPUs</button>
+      <div class="fit-foot">
+        <p>Capacity estimates, using a 20% runtime allowance and power-of-two GPU counts. Actual fit depends on the model and workload. <a class="link" href="/posts/llm-memory-capacity">Method, code, and results</a>.</p>
+        <p>Prices: <a class="link" href="https://getdeploying.com">getdeploying.com</a>, Nov 9, 2026. Listed on-demand rates; availability and node minimums vary.</p>
+      </div>
+    </div>
+      </div>
+    </section>
 
 <section class="section model-section" id="ai-models" aria-labelledby="models-title">
   <div class="model-guide-inner">

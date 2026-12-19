@@ -48,7 +48,7 @@ def head(title, desc, path, og_image="/og-image.png", og_type="website", extra="
 <body>
 """
 
-NAV = [("Writing", "/blog"), ("GPU guide", "/gpu-guide"), ("Studies", "/papers"), ("Projects", "/#projects"), ("Uses", "/uses"), ("Contact", "/#contact")]
+NAV = [("About", "/#about"), ("Writing", "/blog"), ("GPU guide", "/gpu-guide"), ("Studies", "/papers"), ("Projects", "/#projects"), ("Contact", "/#contact")]
 
 def header(active=""):
     links = "".join(
@@ -157,45 +157,18 @@ PIPELINE_ROW = """<a class="post-row" href="/projects/video-pipeline" data-tags=
 </a>
 """
 
-# ======================= HOME =======================
-home = head("Ankit Dongare · LLM Inference Benchmarks & GPU Prices",
-            "AI engineer benchmarking LLM inference. Compare H100, H200, B200, B300 and MI300X GPUs, see how many a model needs, and what it costs per hour.",
-            "/", extra=ld(PERSON) + ld(WEBSITE))
-home += header()
-home += """<main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="hero-who">Ankit Dongare, AI engineer</p>
-      <h1>I measure what language models cost to run.</h1>
-      <p class="hero-lede">I work on LLM inference: GPUs, serving configs, throughput, and price. Here I share comparisons, practical tools, and reproducible studies with the assumptions and inputs behind the numbers.</p>
-      <div class="hero-actions">
-        <a class="btn solid" href="/posts/llm-memory-capacity">Read the memory study</a>
-        <a class="btn" href="#newsletter">Get new posts by email</a>
-      </div>
-      <div class="hero-links" aria-label="Explore the site">
-        <a href="#fit-section">Capacity calculator <span aria-hidden="true">&rarr;</span></a>
-        <a href="#ai-models">AI models <span aria-hidden="true">&rarr;</span></a>
-        <a href="/gpu-guide">GPU guide <span aria-hidden="true">&rarr;</span></a>
-        <a href="#projects">Selected projects <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
+
+GUIDE_TOOLS = """    <section class="guide-tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Live tools</h2>
+      <p>Today's lowest listed rental prices, and a quick check of how many GPUs a model needs.</p>
     <aside class="board" aria-labelledby="board-title">
       <div class="board-head">
         <h2 id="board-title">GPU price board</h2>
         <span>Lowest on-demand $/GPU-hour &middot; """ + PRICE_DATE + """</span>
       </div>
-""" + BOARD_ROWS + """      <a class="board-link" href="/gpu-guide">Compare all 7 in the GPU guide</a>
-    </aside>
-  </div>
-</section>
-
-<section class="section" id="fit-section" aria-labelledby="fit-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="fit-title">Will your model fit?</h2>
-      <p>Choose a model size and weight precision. Compare the three lowest estimated hourly costs, or expand to all seven GPUs.</p>
-    </div>
+""" + BOARD_ROWS + """    </aside>
+      <div class="guide-fit" id="fit-section">
+        <h3>Will your model fit?</h3>
     <div class="fit" id="fit">
       <div class="fit-controls">
         <div>
@@ -229,140 +202,179 @@ home += """<main>
         <p>Prices: <a class="link" href="https://getdeploying.com">getdeploying.com</a>, """ + PRICE_DATE + """. Listed on-demand rates; availability and node minimums vary.</p>
       </div>
     </div>
-  </div>
-</section>
-
-""" + model_explorer(GPUS) + """
-<section class="section" id="writing" aria-labelledby="writing-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="writing-title">Writing &amp; studies</h2>
-      <p>Finished work you can read, inspect, and use.</p>
-    </div>
-    <a class="feature" href="/posts/llm-memory-capacity">
-      <div>
-        <p class="kicker">New study · Code + inputs + results</p>
-        <h3>What fits in GPU memory?</h3>
-        <p>Five model sizes, three weight precisions, seven GPUs. A reproducible worksheet for the capacity question behind every rental decision.</p>
-        <p class="byline">Nov 17, 2026 · Calculated estimates · 6 min read</p>
       </div>
-      <div class="study-preview" aria-label="70B model memory estimates: FP16 168 GB, FP8 84 GB, INT4 42 GB">
-        <span class="chart-eyebrow">70B model · Memory budget</span>
-        <div><b>FP16</b><span class="preview-track"><i style="width:100%"></i></span><strong>168 GB</strong></div>
-        <div><b>FP8</b><span class="preview-track"><i style="width:50%"></i></span><strong>84 GB</strong></div>
-        <div><b>INT4</b><span class="preview-track"><i style="width:25%"></i></span><strong>42 GB</strong></div>
-        <small>Weights + 20% planning allowance</small>
+    </section>
+"""
+
+# ======================= HOME (profile) =======================
+TIMELINE = [
+    ("2025 — Now", "AI Engineer", "LLM inference platform",
+     "I benchmark and evaluate an enterprise LLM inference platform, measuring throughput, latency, and cost across models, serving configurations, and GPUs.",
+     ["LLM inference", "vLLM", "GPU benchmarking", "Python"]),
+    ("2025 — Now", "Founder and builder", "AuraPal",
+     "I design, build, and run AuraPal, an AI career platform, from product decisions and code to deployment and support.",
+     ["Product", "Full stack", "Applied AI"]),
+    ("Earlier", "Business development", "Engineering services",
+     "Sales and marketing roles for an engineering services firm, first in India and then in the US. Where I learned to explain technical work to the people paying for it.",
+     ["Sales", "Client strategy"]),
+    ("Earlier", "Data analytics", "Where it started",
+     "Turning messy business data into answers. Following the harder questions is what led me to machine learning and then to AI systems.",
+     ["SQL", "Python", "Analysis"]),
+    ("Degree", "Bachelor of Engineering", "Mechanical engineering",
+     "Trained to measure before deciding, a habit that still shapes how I test AI systems.",
+     []),
+]
+TIMELINE_HTML = "".join(
+    f"""        <li class="tl-item">
+          <span class="tl-when">{w}</span>
+          <div>
+            <h3>{t} <span>{o}</span></h3>
+            <p>{d}</p>
+            {('<ul class="tags">' + "".join(f"<li>{x}</li>" for x in tags) + "</ul>") if tags else ""}
+          </div>
+        </li>
+""" for w, t, o, d, tags in TIMELINE)
+
+KV_ROW = """<div class="post-row" data-tags="gpus memory">
+  <span class="when">In progress</span>
+  <div><h3>KV cache capacity: how many users fit on one GPU?</h3><p>Context length, concurrent requests, and model architecture across seven GPUs, calculated from published model configs.</p></div>
+  <span class="status">Next study</span>
+</div>
+"""
+
+home = head("Ankit Dongare · AI Engineer",
+            "Ankit Dongare is an AI engineer in the Washington, DC area who builds and evaluates AI systems, from LLM inference on GPUs to AuraPal, an AI career platform.",
+            "/", extra=ld(PERSON) + ld(WEBSITE))
+home = home.replace("<body>", '<body class="home">', 1)
+home += """<a class="skip" href="#about">Skip to content</a>
+<div class="profile">
+  <header class="p-side">
+    <div>
+      <img class="p-photo" src="/images/ankit-about.jpg" alt="Ankit Dongare" width="1000" height="1250" fetchpriority="high">
+      <h1 class="p-name">Ankit Dongare</h1>
+      <p class="p-role">AI engineer in the Washington, DC area</p>
+      <p class="p-intro">I build and evaluate AI systems, from how large language models run on GPUs to products people use every day.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#writing">Writing &amp; studies</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="p-foot">
+      <div class="p-explore">
+        <a href="/gpu-guide">GPU guide</a><a href="/blog">All writing</a><a href="/papers">Studies</a><a href="/uses">Uses</a>
       </div>
-    </a>
-    <div class="posts">
-""" + GUIDE_ROW + H200_ROW + """    </div>
-    <p class="more"><a class="link" href="/blog">Browse all writing</a></p>
-  </div>
-</section>
+      <div class="p-social">
+        <a href="https://github.com/Ankycritica">GitHub</a>
+        <a href="https://youtube.com/@datatalkwithankit">YouTube</a>
+        <a href="https://instagram.com/datatalkwithankit">Instagram</a>
+        <a href="/rss.xml">RSS</a>
+        <button class="theme" type="button" aria-label="Switch between light and dark theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<section class="section" id="projects" aria-labelledby="projects-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="projects-title">Projects</h2>
-      <p>Things I've built and run. More on <a class="link" href="https://github.com/Ankycritica">GitHub</a>.</p>
-    </div>
-    <div class="project-grid">
-      <article class="project-card">
-        <a class="project-shot" href="https://www.aurapal.org/" aria-label="Visit AuraPal">
-          <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>aurapal.org</span></span>
-          <img src="/images/aurapal-project.jpg" alt="AuraPal's live career-tools homepage with resume tools and a salary comparison" width="1350" height="926" loading="lazy">
-        </a>
-        <div class="project-body">
-          <p class="kicker">My product · Live</p><h3>AuraPal</h3>
-          <p>An AI career platform I design, build, and run. From resumes to interview preparation, the focus is turning a complex task into a useful result.</p>
-          <a class="link" href="https://www.aurapal.org/">Explore AuraPal <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </article>
-      <article class="project-card">
-        <a class="project-shot" href="https://ewg-jade.vercel.app/" aria-label="Visit EWG Solutions">
-          <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>EWG Solutions</span></span>
-          <img src="/images/ewg-project.jpg" alt="EWG Solutions' live white-glove logistics website in black and gold" width="1350" height="926" loading="lazy">
-        </a>
-        <div class="project-body">
-          <p class="kicker">Client website · Live</p><h3>Elite White Glove</h3>
-          <p>A service website for a logistics business, with clear service pages and a direct path from learning about the company to requesting a quote.</p>
-          <div class="project-links"><a class="link" href="https://ewg-jade.vercel.app/">Visit website <span aria-hidden="true">&rarr;</span></a><a class="link" href="https://github.com/Ankycritica/EWG">View source</a></div>
-        </div>
-      </article>
-    </div>
-    <div class="proj">
-      <h3>Video publishing workflow</h3>
-      <div><p>A Python workflow connecting source checks, narration, rendering, captions, and publishing.</p><span class="tech">Python, FFmpeg, Whisper, YouTube Data API</span></div>
-      <a class="link" href="/projects/video-pipeline">Read case study</a>
-    </div>
-    <div class="proj">
-      <h3>HNH Handyman</h3>
-      <div><p>A service and booking website for a local handyman business.</p><span class="tech">TypeScript · <a class="link" href="https://hnh-handyman-liart.vercel.app/">Visit website</a></span></div>
-      <a class="link" href="https://github.com/Ankycritica/hnhHandyman">View source</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="about-title">About</h2></div>
-    <div class="about-grid">
+  <main class="p-main">
+    <section class="p-sec" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
       <div class="about-text">
-        <p>I’m Ankit, an AI engineer based in the Washington, DC area. I started with data analytics and kept following the harder questions until they led to building AI systems full time.</p>
-        <p>Today I work on the practical side of large language models: how they're served, how fast they run, what they cost, and how configuration choices change all three. At work I benchmark and evaluate an enterprise LLM inference platform, measuring throughput, latency, and cost across models, serving configs, and hardware.</p>
-        <p>That data background still shapes how I work. I trust measurements over opinions, and if I do something twice, I write a script for it.</p>
-        <p class="stack-line">Day to day: Python, PyTorch, vLLM, Hugging Face, Docker, and AWS. The full list is on the <a class="link" href="/uses">uses page</a>.</p>
+        <p>I started with data analytics and kept following the harder questions until they led to building AI systems full time.</p>
+        <p>Today I work on the practical side of large language models: how they are served, how fast they run, what they cost, and how configuration choices change all three. On the side, I build and run <a class="link" href="https://www.aurapal.org/">AuraPal</a>, an AI career platform.</p>
+        <p>I trust measurements over opinions. When I publish a study here, the code, inputs, and results come with it so you can check the numbers yourself.</p>
+        <p class="now"><strong>Right now:</strong> writing a KV cache capacity study and shipping new AuraPal features.</p>
       </div>
-      <div class="about-person">
-        <figure class="about-portrait">
-          <img src="/images/ankit-about.jpg" alt="Ankit Dongare in Washington, DC" width="1000" height="1250" loading="lazy">
-          <figcaption>Ankit Dongare <span>AI engineer · Builder</span></figcaption>
-        </figure>
-        <ul class="creds">
-          <li><strong>Inference benchmarking</strong>Evaluating an enterprise LLM inference platform at work</li>
-          <li><strong>Product builder</strong>Designs, ships, and runs <a class="link" href="https://aurapal.org">Aurapal</a> in production</li>
-          <li><strong>Engineer by training</strong>Mechanical engineering degree, then data analytics, then AI</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="contact-title">Stay in touch</h2>
-      <p>Get new posts by email, or send me a note about a benchmark, a collaboration, or Aurapal.</p>
-    </div>
-    <div class="connect">
-      <div class="panel" id="newsletter">
-        <h2>The newsletter</h2>
-        <p>New studies and write-ups, sent when they're published. Request updates by email, or follow the RSS feed.</p>
-        <form id="subscribe" class="inline-form" novalidate>
-          <label class="sr-only" for="sub-email">Email address</label>
-          <input id="sub-email" type="email" placeholder="you@example.com" autocomplete="email">
-          <button class="btn solid" type="submit">Request updates</button>
-        </form>
-        <p class="note">Opens your email app with a signup request for you to send.</p>
-        <div class="socials">
-          <a href="https://youtube.com/@datatalkwithankit">YouTube</a>
-          <a href="https://instagram.com/datatalkwithankit">Instagram</a>
-          <a href="https://github.com/Ankycritica">GitHub</a>
-          <a href="/rss.xml">RSS feed</a>
+    <section class="p-sec" id="experience" aria-labelledby="exp-title">
+      <h2 id="exp-title">Experience</h2>
+      <ol class="timeline">
+""" + TIMELINE_HTML + """      </ol>
+    </section>
+
+    <section class="p-sec" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing &amp; studies</h2>
+      <a class="feature" href="/posts/llm-memory-capacity">
+        <div>
+          <p class="kicker">Latest study, with code and data</p>
+          <h3>What fits in GPU memory?</h3>
+          <p>Five model sizes, three weight precisions, seven GPUs. A reproducible worksheet for the capacity question behind every rental decision.</p>
+          <p class="byline">Nov 17, 2026. 6 minute read.</p>
         </div>
+        <div class="study-preview" aria-label="70B model memory estimates: FP16 168 GB, FP8 84 GB, INT4 42 GB">
+          <span class="chart-eyebrow">70B model memory budget</span>
+          <div><b>FP16</b><span class="preview-track"><i style="width:100%"></i></span><strong>168 GB</strong></div>
+          <div><b>FP8</b><span class="preview-track"><i style="width:50%"></i></span><strong>84 GB</strong></div>
+          <div><b>INT4</b><span class="preview-track"><i style="width:25%"></i></span><strong>42 GB</strong></div>
+          <small>Weights plus a 20% planning allowance</small>
+        </div>
+      </a>
+      <div class="posts">
+""" + KV_ROW + GUIDE_ROW + H200_ROW + """      </div>
+      <p class="more"><a class="link" href="/blog">Browse all writing</a></p>
+    </section>
+
+    <section class="p-sec" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <article class="proj-card">
+        <a class="proj-img" href="https://www.aurapal.org/" aria-label="Visit AuraPal"><img src="/images/aurapal-project.jpg" alt="AuraPal's homepage with resume tools and a salary comparison" width="1350" height="926" loading="lazy"></a>
+        <div>
+          <h3><a href="https://www.aurapal.org/">AuraPal</a></h3>
+          <p>An AI career platform I design, build, and run. It turns resumes, salary research, and interview preparation into clear next steps.</p>
+          <ul class="tags"><li>Product</li><li>AI</li><li>Full stack</li></ul>
+        </div>
+      </article>
+      <article class="proj-card">
+        <a class="proj-img" href="https://ewg-jade.vercel.app/" aria-label="Visit Elite White Glove"><img src="/images/ewg-project.jpg" alt="Elite White Glove's logistics website in black and gold" width="1350" height="926" loading="lazy"></a>
+        <div>
+          <h3><a href="https://ewg-jade.vercel.app/">Elite White Glove</a></h3>
+          <p>A service website for a logistics business, with clear service pages and a direct path to requesting a quote. <a class="link" href="https://github.com/Ankycritica/EWG">Source</a></p>
+          <ul class="tags"><li>Client work</li><li>HTML/CSS</li><li>Vercel</li></ul>
+        </div>
+      </article>
+      <div class="proj">
+        <h3>Video publishing workflow</h3>
+        <div><p>A Python workflow connecting source checks, narration, rendering, captions, and publishing.</p><span class="tech">Python, FFmpeg, Whisper, YouTube Data API</span></div>
+        <a class="link" href="/projects/video-pipeline">Case study</a>
       </div>
-      <form class="panel" id="contact-form" novalidate>
-        <h2>Send a message</h2>
-        <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name"></label>
-        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
-        <label class="field"><span>Message</span><textarea name="message" rows="4"></textarea></label>
-        <button class="btn solid" type="submit">Send message</button>
-        <p class="note">Opens your email app with the message ready to send. I usually reply within two days.</p>
-      </form>
-    </div>
-  </div>
-</section>
-</main>
+      <div class="proj">
+        <h3>HNH Handyman</h3>
+        <div><p>A service and booking website for a local handyman business.</p><span class="tech">TypeScript, <a class="link" href="https://hnh-handyman-liart.vercel.app/">live site</a></span></div>
+        <a class="link" href="https://github.com/Ankycritica/hnhHandyman">Source</a>
+      </div>
+    </section>
+
+    <section class="p-sec" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="p-lede">Get new studies by email, or send me a note about a benchmark, a collaboration, or AuraPal.</p>
+      <div class="connect stack">
+        <div class="panel" id="newsletter">
+          <h3>New studies by email</h3>
+          <form id="subscribe" class="inline-form" novalidate>
+            <label class="sr-only" for="sub-email">Email address</label>
+            <input id="sub-email" type="email" placeholder="you@example.com" autocomplete="email">
+            <button class="btn solid" type="submit">Request updates</button>
+          </form>
+          <p class="note">Opens your email app with a signup request for you to send. Or follow the <a class="link" href="/rss.xml">RSS feed</a>.</p>
+        </div>
+        <form class="panel" id="contact-form" novalidate>
+          <h3>Send a message</h3>
+          <div class="field-row">
+            <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <label class="field"><span>Message</span><textarea name="message" rows="4"></textarea></label>
+          <button class="btn solid" type="submit">Send message</button>
+          <p class="note">Opens your email app with the message ready to send. I usually reply within two days.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
 """
 home += FOOTER
 open(os.path.join(OUT, "index.html"), "w").write(home)
@@ -660,7 +672,7 @@ guide += """<main class="wrap">
       </ol>
     </div>
 
-""" + model_explorer(GPUS, guide=True) + """
+""" + GUIDE_TOOLS + model_explorer(GPUS, guide=True) + """
     <h2>Step 1: How many GPUs does your model need?</h2>
     <p>Weights take about 2 bytes per parameter at FP16 and about 1 at FP8. On top of that you need room for the KV cache, which grows with batch size and context length. I add 20% headroom as a starting point. Long contexts or big batches need more.</p>
     <p>Counts round up to 1, 2, 4 or 8, because tensor parallelism splits a model evenly across GPUs. Above 8 means more than one 8-GPU node.</p>
